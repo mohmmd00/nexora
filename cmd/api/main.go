@@ -11,7 +11,9 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
 	"github.com/mohmmd00/nexora/internal/platform/config"
+	"github.com/mohmmd00/nexora/internal/platform/httpmiddleware"
 	"github.com/mohmmd00/nexora/internal/platform/logger"
 )
 
@@ -27,6 +29,10 @@ func main() {
 
 	// Create the HTTP router.
 	router := chi.NewRouter()
+
+	router.Use(middleware.RequestID)
+	router.Use(middleware.Recoverer)
+	router.Use(httpmiddleware.RequestLogger(log))
 
 	// Register the health check endpoint.
 	router.Get("/healthz", func(w http.ResponseWriter, r *http.Request) {
